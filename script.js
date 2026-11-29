@@ -64,6 +64,66 @@ const QUESTIONS = [
     options: ["Claude Monet", "Pablo Picasso", "Vincent van Gogh", "Paul Cezanne"],
     answerIndex: 2,
   },
+  {
+    category: "MUSIC",
+    question: "How many strings does a standard concert violin have?",
+    options: ["4", "5", "6", "8"],
+    answerIndex: 0,
+  },
+  {
+    category: "SPORTS",
+    question: "Which country won the first-ever FIFA World Cup in 1930?",
+    options: ["Brazil", "Argentina", "Italy", "Uruguay"],
+    answerIndex: 3,
+  },
+  {
+    category: "MATHEMATICS",
+    question: "What is the only even prime number?",
+    options: ["0", "2", "4", "6"],
+    answerIndex: 1,
+  },
+  {
+    category: "MYTHOLOGY",
+    question: "In Greek mythology, who is the god of the sea?",
+    options: ["Zeus", "Hades", "Poseidon", "Apollo"],
+    answerIndex: 2,
+  },
+  {
+    category: "ECONOMICS",
+    question: "What is the official currency of Japan?",
+    options: ["Yuan", "Won", "Yen", "Ringgit"],
+    answerIndex: 2,
+  },
+  {
+    category: "ANATOMY",
+    question: "Which is the largest internal organ in the human body?",
+    options: ["Heart", "Liver", "Kidney", "Lungs"],
+    answerIndex: 1,
+  },
+  {
+    category: "ARCHITECTURE",
+    question: "In which city is the ancient monument Petra located?",
+    options: ["Cairo", "Athens", "Ma'an (Jordan)", "Istanbul"],
+    answerIndex: 2,
+  },
+  {
+    category: "CINEMA",
+    question: "Which 2019 South Korean film became the first non-English language movie to win the Oscar for Best Picture?",
+    options: ["Oldboy", "Parasite", "Minari", "Train to Busan"],
+    answerIndex: 1,
+  },
+  {
+    category: "LANGUAGE",
+    question: "Which language has the most native speakers in the world?",
+    options: ["English", "Spanish", "Mandarin Chinese", "Hindi"],
+    answerIndex: 2,
+  },
+  {
+    category: "FOOD & CULTURE",
+    question: "From which plant is chocolate primarily made?",
+    options: ["Coffee bean", "Cacao bean", "Vanilla pod", "Carob pod"],
+    answerIndex: 1,
+  },
 ];
 
 const OPTION_KEYS = ["A", "B", "C", "D"];
