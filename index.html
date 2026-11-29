@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Knowledge Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">GK<span class="brand-muted">/QUIZ</span></span>
+      </div>
+      <div class="live-stats" id="liveStats" aria-live="polite">
+        <span class="stat-pill">
+          <span class="stat-label">PROGRESS</span>
+          <span class="stat-value" id="progressText">00 / 10</span>
+        </span>
+        <span class="stat-pill stat-pill-accent">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="liveScore">0</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Start Screen -->
+      <section class="card view active" id="startView" aria-labelledby="startTitle">
+        <div class="eyebrow">GENERAL KNOWLEDGE ASSESSMENT</div>
+        <h1 class="hero-title" id="startTitle">Test your breadth of knowledge.</h1>
+        <p class="hero-subtitle">
+          10 curated multiple-choice questions spanning science, history, geography,
+          technology, and culture. Instant feedback with live score tracking.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-value">10</span>
+            <span class="meta-label">Questions</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-value">4</span>
+            <span class="meta-label">Options Each</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-value">Live</span>
+            <span class="meta-label">Score Tracking</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="startBtn" type="button">
+            Start Quiz
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quiz Screen -->
+      <section class="card view" id="quizView" aria-labelledby="questionText" hidden>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-header">
+          <span class="category-badge" id="categoryBadge">SCIENCE</span>
+          <span class="question-counter" id="questionCounter">Question 1 of 10</span>
+        </div>
+
+        <h2 class="question-text" id="questionText"></h2>
+
+        <div class="options-list" id="optionsList" role="radiogroup" aria-label="Answer options"></div>
+
+        <div class="feedback-bar" id="feedbackBar" aria-live="polite" hidden>
+          <span class="feedback-icon" id="feedbackIcon" aria-hidden="true"></span>
+          <span class="feedback-text" id="feedbackText"></span>
+        </div>
+
+        <div class="quiz-footer">
+          <span class="keyboard-hint">Press <kbd>1</kbd>-<kbd>4</kbd> to answer</span>
+          <button class="btn btn-primary" id="nextBtn" type="button" disabled>
+            Next Question
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Screen -->
+      <section class="card view" id="resultsView" aria-labelledby="resultsTitle" hidden>
+        <div class="eyebrow">ASSESSMENT COMPLETE</div>
+        <h2 class="results-title" id="resultsTitle">Your Results</h2>
+
+        <div class="results-summary">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="score-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="score-ring-fill" id="scoreRingFill" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="score-ring-label">
+              <span class="percentage-value" id="percentageValue">0%</span>
+            </div>
+          </div>
+
+          <div class="results-stats">
+            <div class="result-stat-row">
+              <span class="result-stat-label">Final Score</span>
+              <span class="result-stat-value" id="finalScoreValue">0 / 10</span>
+            </div>
+            <div class="result-stat-row">
+              <span class="result-stat-label">Accuracy</span>
+              <span class="result-stat-value" id="accuracyValue">0%</span>
+            </div>
+            <p class="performance-note" id="performanceNote"></p>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <h3 class="review-heading">Question Breakdown</h3>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="restartBtn" type="button">
+            Retake Quiz
+            <span class="btn-arrow" aria-hidden="true">&circlearrowleft;</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
